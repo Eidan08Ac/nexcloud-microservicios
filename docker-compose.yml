@@ -8,11 +8,11 @@ services:
     ports:
       - "8084:80"
     environment:
-      - VITE_API_URL=http://127.0.0.1:8080/api
-      - VITE_FIREBASE_API_KEY=AIzaSyAXAADOg5qIvzNFVJmTEkLD68IA5aUnNms
-      - VITE_FIREBASE_AUTH_DOMAIN=ecoredmicroservicios-9250d.firebaseapp.com
-      - VITE_FIREBASE_PROJECT_ID=ecoredmicroservicios-9250d
-      - VITE_FIREBASE_APP_ID=1:807584420527:web:239774880787c451183a5a
+      - VITE_API_URL: ${VITE_API_URL}
+      - VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY}
+      - VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN}
+      - VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID}
+      - VITE_FIREBASE_APP_ID: ${VITE_FIREBASE_APP_ID}
     depends_on:
       - api-gateway
 
@@ -25,9 +25,9 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - PORT=8080
-      - CONTACT_SERVICE_URL=http://contact-service:8081
-      - CATALOG_SERVICE_URL=http://catalog-service:8082
+      - PORT: ${PORT}
+      - CONTACT_SERVICE_URL: ${CONTACT_SERVICE_URL}
+      - CATALOG_SERVICE_URL: ${CATALOG_SERVICE_URL}
     depends_on:
       - contact-service
       - catalog-service
@@ -41,8 +41,8 @@ services:
     ports:
       - "8081:8081"
     environment:
-      - PORT=8081
-      - MONGO_URI=mongodb+srv://root:servEcoRed@ecored.ryie2n4.mongodb.net/nexcloud_db?retryWrites=true&w=majority
+      - PORT: ${PORT}
+      - MONGO_URI: ${MONGO_URI}
 
   # ─── MICROSERVICIO CATÁLOGO & MÉTRICAS (MongoDB) ────────────
   catalog-service:
@@ -53,5 +53,5 @@ services:
     ports:
       - "8082:8082"
     environment:
-      - PORT=8082
-      - MONGO_URI=mongodb+srv://root:servEcoRed@ecored.ryie2n4.mongodb.net/nexcloud_db?retryWrites=true&w=majority
+      - PORT: ${PORT}
+      - MONGO_URI: ${MONGO_URI}
