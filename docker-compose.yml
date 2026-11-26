@@ -1,0 +1,57 @@
+services:
+  # ─── FRONTEND REACT + NGINX ──────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nexcloud-frontend
+    ports:
+      - "8084:80"
+    environment:
+      - VITE_API_URL=http://127.0.0.1:8080/api
+      - VITE_FIREBASE_API_KEY=AIzaSyAXAADOg5qIvzNFVJmTEkLD68IA5aUnNms
+      - VITE_FIREBASE_AUTH_DOMAIN=ecoredmicroservicios-9250d.firebaseapp.com
+      - VITE_FIREBASE_PROJECT_ID=ecoredmicroservicios-9250d
+      - VITE_FIREBASE_APP_ID=1:807584420527:web:239774880787c451183a5a
+    depends_on:
+      - api-gateway
+
+  # ─── API GATEWAY (Punto de entrada unificado) ───────────────
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: nexcloud-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - CONTACT_SERVICE_URL=http://contact-service:8081
+      - CATALOG_SERVICE_URL=http://catalog-service:8082
+    depends_on:
+      - contact-service
+      - catalog-service
+
+  # ─── MICROSERVICIO CONTACTOS (MongoDB) ───────────────────────
+  contact-service:
+    build:
+      context: ./services/contact-service
+      dockerfile: Dockerfile
+    container_name: nexcloud-contact-service
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8081
+      - MONGO_URI=mongodb+srv://root:servEcoRed@ecored.ryie2n4.mongodb.net/nexcloud_db?retryWrites=true&w=majority
+
+  # ─── MICROSERVICIO CATÁLOGO & MÉTRICAS (MongoDB) ────────────
+  catalog-service:
+    build:
+      context: ./services/catalog-service
+      dockerfile: Dockerfile
+    container_name: nexcloud-catalog-service
+    ports:
+      - "8082:8082"
+    environment:
+      - PORT=8082
+      - MONGO_URI=mongodb+srv://root:servEcoRed@ecored.ryie2n4.mongodb.net/nexcloud_db?retryWrites=true&w=majority
