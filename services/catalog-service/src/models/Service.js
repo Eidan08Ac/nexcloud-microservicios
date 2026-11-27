@@ -5,7 +5,7 @@ const serviceSchema = new mongoose.Schema(
     tag: { type: String, required: true },
     title: { type: String, required: true },
     description: { type: String, required: true },
-    img: { type: String, default: "/img/card_cloud.jpg" }
+    img: { type: String, default: "" }
   },
   { timestamps: true }
 );

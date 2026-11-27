@@ -326,6 +326,34 @@ button { cursor: pointer; font: inherit; }
   box-shadow: var(--shadow-card), var(--shadow-glow);
 }
 
+.card-nex--concept {
+  border-top: 3px solid var(--clr-accent);
+}
+
+.card-nex__concept-badge {
+  padding: 1.5rem 1.75rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.concept-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.concept-pill {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--clr-accent);
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  padding: .3rem .75rem;
+  border-radius: 999px;
+}
+
 .card-nex__img-wrap {
   overflow: hidden;
   aspect-ratio: 4/3;

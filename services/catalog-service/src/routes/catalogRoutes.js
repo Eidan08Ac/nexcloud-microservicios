@@ -3,51 +3,56 @@ import Service from "../models/Service.js";
 
 const router = Router();
 
-// GET /services - Listar servicios
+// GET /services - Obtener conceptos dinámicos guardados en MongoDB
 router.get("/", async (req, res) => {
   try {
-    const services = await Service.find();
-    if (services.length === 0) {
-      // Datos iniciales si la colección aún está vacía
-      return res.json([
-        {
-          id: "cloud",
-          tag: "Infraestructura",
-          title: "Cloud Computing",
-          description: "Servidores virtuales, Kubernetes administrado y redes privadas con escalado automático.",
-          img: "/img/card_cloud.jpg"
-        },
-        {
-          id: "sec",
-          tag: "Seguridad",
-          title: "Ciberseguridad",
-          description: "Firewall adaptativo, detección de intrusos, cifrado de extremo a extremo y auditorías.",
-          img: "/img/card_security.jpg"
-        },
-        {
-          id: "data",
-          tag: "Analítica",
-          title: "Data Analytics",
-          description: "Dashboards en tiempo real, pipelines de datos y modelos de machine learning.",
-          img: "/img/card_analytics.jpg"
-        }
-      ]);
-    }
+    const services = await Service.find().sort({ createdAt: -1 });
     res.json(services);
   } catch (error) {
-    console.error("Error al obtener servicios:", error);
+    console.error("Error al obtener servicios de MongoDB:", error);
     res.status(500).json({ error: "Error al consultar servicios" });
   }
 });
 
-// POST /services - Agregar nuevo servicio al catálogo
+// POST /services - Agregar nuevo concepto a MongoDB
 router.post("/", async (req, res) => {
   try {
-    const { tag, title, description, img } = req.body;
-    const newService = await Service.create({ tag, title, description, img });
+    const { tag, title, description, img = "" } = req.body;
+    const newService = await Service.create({
+      tag,
+      title,
+      description,
+      img: typeof img === "string" ? img.trim() : ""
+    });
     res.status(201).json(newService);
   } catch (error) {
     res.status(400).json({ error: error.message });
+  }
+});
+
+// DELETE /services/:id - Eliminar concepto por ID
+router.delete("/:id", async (req, res) => {
+  try {
+    const deleted = await Service.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Concepto no encontrado en MongoDB" });
+    }
+    res.json({ success: true, message: "Concepto eliminado de MongoDB", data: deleted });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// POST /services/delete/:id - Endpoint alternativo de eliminación para máxima compatibilidad
+router.post("/delete/:id", async (req, res) => {
+  try {
+    const deleted = await Service.findByIdAndDelete(req.params.id);
+    if (!deleted) {
+      return res.status(404).json({ error: "Concepto no encontrado en MongoDB" });
+    }
+    res.json({ success: true, message: "Concepto eliminado de MongoDB", data: deleted });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
   }
 });
 
